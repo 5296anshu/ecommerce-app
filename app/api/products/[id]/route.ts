@@ -17,14 +17,16 @@ async function writeProducts(data: unknown) {
   await fs.writeFile(filePath, JSON.stringify(data, null, 2));
 }
 
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(request: NextRequest, context: any) {
+  const { params } = context;
   const products = await readProducts();
   const prod = products.find((p: any) => p.id === parseInt(params.id, 10));
   if (!prod) return NextResponse.json({ message: 'Product not found' }, { status: 404 });
   return NextResponse.json(prod);
 }
 
-export async function PUT(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(request: NextRequest, context: any) {
+  const { params } = context;
   const body = await request.json();
   const products = await readProducts();
   const index = products.findIndex((p: any) => p.id === parseInt(params.id, 10));
@@ -35,7 +37,8 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
   return NextResponse.json(products[index]);
 }
 
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(request: NextRequest, context: any) {
+  const { params } = context;
   const products = await readProducts();
   const filtered = products.filter((p: any) => p.id !== parseInt(params.id, 10));
   if (filtered.length === products.length) {
